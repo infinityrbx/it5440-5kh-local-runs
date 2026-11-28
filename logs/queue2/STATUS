@@ -1,0 +1,15 @@
+2026-11-14 21:21:32 step 0 make-model: START
+2026-11-14 21:21:32 step 0 make-model: FAILED (exit 1, see queue2/step0.log)
+2026-11-14 21:21:32 step 1 d1-q35-oracle: START
+2026-11-14 21:22:53 step 0 make-model: START
+2026-11-14 21:22:53 step 0 make-model: DONE
+2026-11-14 21:22:53 step 1 d1-q35-oracle: START
+2026-11-14 21:33:15 step 1 d1-q35-oracle: DONE
+2026-11-14 21:33:15 step 2 d1-q35-guard: START
+2026-11-14 21:33:16 step 2 d1-q35-guard: FAILED (exit 1, see queue2/step2.log)
+2026-11-14 21:33:16 step 3 d2-q35-4k: START
+2026-11-15 00:00:37 step 3 d2-q35-4k: DONE
+2026-11-15 00:00:37 step 4 d1-q35-16k: SKIPPED (guard failed, see queue2/step2.log)
+2026-11-15 00:00:37 step 5 d2-q35-16k-more: START
+2026-11-15 06:39:47 step 5 d2-q35-16k-more: DONE
+2026-11-15 06:39:47 QUEUE FINISHED

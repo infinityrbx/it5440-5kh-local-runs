@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
 .DS_Store
-queue/
-queue2/
-queue2b/
-queue3/
+/queue/
+/queue2/
+/queue2b/
+/queue3/
+/queue4/

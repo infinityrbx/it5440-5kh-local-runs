@@ -1,0 +1,11 @@
+2026-11-15 23:24:23 step 1 toolz-q35-oracle: START
+2026-11-15 23:26:28 step 1 toolz-q35-oracle: DONE
+2026-11-15 23:26:28 step 2 toolz-q35-guard: START
+2026-11-15 23:26:28 step 2 toolz-q35-guard: DONE
+2026-11-15 23:26:28 step 3 toolz-q35-4k: START
+2026-11-16 01:21:41 step 3 toolz-q35-4k: DONE
+2026-11-16 01:21:41 step 4 d2-q35-4k-seed3: START
+2026-11-16 04:57:41 step 4 d2-q35-4k-seed3: DONE
+2026-11-16 04:57:41 step 5 d1-q35-4k: START
+2026-11-16 06:43:20 step 5 d1-q35-4k: DONE
+2026-11-16 06:43:20 QUEUE FINISHED

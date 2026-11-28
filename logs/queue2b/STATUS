@@ -1,0 +1,8 @@
+2026-11-15 06:39:51 queue2 finished, starting
+2026-11-15 06:39:51 step 1 d1-q35-oracle: START
+2026-11-15 06:42:24 step 1 d1-q35-oracle: DONE
+2026-11-15 06:42:24 step 2 d1-q35-guard: START
+2026-11-15 06:42:24 step 2 d1-q35-guard: DONE
+2026-11-15 06:42:24 step 3 d1-q35-16k: START
+2026-11-15 12:16:33 step 3 d1-q35-16k: DONE
+2026-11-15 12:16:33 QUEUE FINISHED
