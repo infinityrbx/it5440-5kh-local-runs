@@ -1,0 +1,43 @@
+item 1/30 done (813s)
+item 2/30 done (1598s)
+item 3/30 done (2410s)
+item 4/30 done (3229s)
+item 5/30 done (4043s)
+item 6/30 done (4866s)
+item 7/30 done (5672s)
+item 8/30 done (6486s)
+item 9/30 done (7306s)
+item 10/30 done (8082s)
+item 11/30 done (8875s)
+item 12/30 done (9675s)
+item 13/30 done (10489s)
+item 14/30 done (11278s)
+item 15/30 done (11959s)
+item 16/30 done (12738s)
+item 17/30 done (13537s)
+item 18/30 done (14372s)
+item 19/30 done (15148s)
+item 20/30 done (15954s)
+item 21/30 done (16755s)
+item 22/30 done (17583s)
+item 23/30 done (18378s)
+item 24/30 done (19188s)
+item 25/30 done (20011s)
+item 26/30 done (20828s)
+item 27/30 done (21625s)
+item 28/30 done (22437s)
+item 29/30 done (23171s)
+item 30/30 done (23949s)
+
+C3 closure exact on 90/90 contexts
+
+Model qwen3.5:9b, ~16000 tokens, n=30
+condition        acc     n
+C0            96.67%    30
+C1@p=0.0      96.67%    30
+C1@p=0.5      80.00%    30
+C1@p=1.0      96.67%    30
+C2            96.67%    30
+C3           100.00%    30
+
+log: results/qwen3.5_9b_20261115_000038.jsonl

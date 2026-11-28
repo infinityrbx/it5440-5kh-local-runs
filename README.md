@@ -3,6 +3,18 @@
 Position-effect ("lost in the middle") runs on two **local** models through Ollama, on the three
 datasets the group uses. Everything needed to check or rerun the numbers in `REPORT.md` is here.
 
+**Place in the group project.** This repository is the source of study **S5** (fixed filler, local
+models) in the group repository
+[NgTienLuyen/it5440-5kh-context-use](https://github.com/NgTienLuyen/it5440-5kh-context-use);
+`Code/S5_fixed_filler_local/` there is a copy of this repository. S5's results appear in Tables 5.7
+and 5.8 and Figure 5.2 of the group report.
+
+S5 is not study **P**. P (`Code/P_replication_ollama/` in the group repository) is the earlier
+independent Ollama replication of SemTrace-Dep on Qwen2.5-Coder-7B (50 puzzles × 6 conditions), whose
+filler was regenerated at each position. The qwen2.5-coder D2 runs here (`run_queue4.sh`,
+`pilot/results/q25c_*`) repeat P's design with `pilot.py` v5, where the filler is built once per puzzle
+and reused at every position, so start / middle / end differ only in position (see `REPORT.md` section 4).
+
 | Model (Ollama tag) | Size | Runs |
 |---|---|---|
 | `qwen2.5-coder:7b` | 7B, Q4 | D2 (4k, 16k, n=50), D1 (no filler, 4k, 16k), toolz (no filler, 4k) |
@@ -58,27 +70,30 @@ length. It uses Ollama's native API with thinking off.
 
 Requirements: Python 3.10+ (standard library only), Ollama running on `localhost:11434`.
 
+All commands start from the repository root. Each one runs in a subshell, so they can be pasted in any order.
+
 ```bash
 ollama pull qwen2.5-coder:7b && ollama pull qwen3.5:9b
 
 # D2 (one puzzle = 6 calls; ≈ 13 min per puzzle at 16k, ≈ 7 min at 4k, with CoT, on an M2 Pro)
-cd pilot
-python3 pilot.py --model qwen3.5:9b --k 5 --depth 2 --tokens 16000 --n 20 --cot --max-out 2048 --seed 2
-python3 pilot.py --model qwen3.5:9b --k 5 --depth 2 --tokens 4000  --n 20 --cot --max-out 2048 --seed 2
-#   (seed 3, --n 30 for the second half of the 50 puzzles)
+# --model qwen3.5:9b for the qwen3.5 runs, --model qwen2.5-coder:7b for the qwen2.5-coder runs (queue 4)
+(cd pilot && python3 pilot.py --model qwen3.5:9b --k 5 --depth 2 --tokens 16000 --n 20 --cot --max-out 2048 --seed 2)
+(cd pilot && python3 pilot.py --model qwen3.5:9b --k 5 --depth 2 --tokens 4000  --n 20 --cot --max-out 2048 --seed 2)
+#   (--seed 3 --n 30 for the second half of the 50 puzzles)
 
 # D1 and toolz with qwen3.5 (thinking off via the native API)
 export OLLAMA_NATIVE=1 OLLAMA_NUM_CTX=24576 LLM_BASE_URL=http://localhost:11434/v1 LLM_API_KEY=ollama
-cd d1 && python3 experiments/compare_pilot.py --arms semtrace --lengths 0,4000,16000 \
-    --workers 1 --model qwen3.5:9b --out experiments/results/d1_q35n_rerun.jsonl
-cd toolz && python3 experiments/run_eval.py --data experiments/data/toolz_final_clean --tasks semantic \
+(cd d1 && python3 experiments/compare_pilot.py --arms semtrace --lengths 0,4000,16000 \
+    --workers 1 --model qwen3.5:9b --out experiments/results/d1_q35n_rerun.jsonl)
+(cd toolz && python3 experiments/run_eval.py --data experiments/data/toolz_final_clean --tasks semantic \
     --k-groups 1,3 --filler-seed 0 --seed 7 --n 40 --lengths 0,4000 --workers 1 \
-    --model qwen3.5:9b --out experiments/results/local_q35n_rerun.jsonl
+    --model qwen3.5:9b --out experiments/results/local_q35n_rerun.jsonl)
 ```
 
 Or run a whole queue unattended: `mkdir -p queue3 && nohup bash run_queue3.sh > queue3/queue.log 2>&1 &`
 (progress in `queue3/STATUS`). The qwen2.5-coder queue (`run_queue.sh`) uses a Modelfile alias with
-`num_ctx 24576` because the `/v1` endpoint cannot set it per call.
+`num_ctx 24576` because the `/v1` endpoint cannot set it per call. The queue scripts call `caffeinate`
+(macOS) to keep the Mac awake; on Linux that line only prints `command not found` and the queue runs normally.
 
 Recompute all tables: `python3 analysis/analyze.py`.
 
@@ -92,4 +107,4 @@ Recompute all tables: `python3 analysis/analyze.py`.
 | `run_queue3.sh` | 15/11 23:24 → 16/11 06:43 | toolz qwen3.5 no filler + guard + 4k; D2 4k seed 3; D1 qwen3.5 4k |
 | `run_queue4.sh` | 16/11 22:18 → 17/11 11:10 | D2 qwen2.5-coder:7b: 4k seed 2 + 3, 16k seed 2 + 3 (`pilot/results/q25c_*.jsonl`) |
 
-Exact timestamps per step are in `logs/queue*/STATUS`.
+Exact timestamps per step are in `logs/queue*/STATUS` (`logs/queue/` is `run_queue.sh`). In `logs/queue4/STATUS`, step 1 shows two STARTs: the queue was restarted at 22:18 and the run counted is the one from 22:18. The step logs name each result file as written by the runner; `STATUS` gives the name it was saved under in `pilot/results/`.
